@@ -8,6 +8,8 @@ import com.wstxda.switchai.utils.Assistant
 import com.wstxda.switchai.utils.Constants
 
 class DigitalAssistantService : AssistantActivity() {
+    override val launchAfterResumeWhenLocked = true
+
 
     override fun onCreateInternal() {
         val showSelector =
