@@ -4,6 +4,8 @@ import com.wstxda.switchai.activity.AssistantActivity
 import com.wstxda.switchai.utils.Assistant
 
 class AssistantService : AssistantActivity() {
+    override val launchAfterResumeWhenLocked = true
+
 
     override fun onCreateInternal() {
         Assistant.open(this)
