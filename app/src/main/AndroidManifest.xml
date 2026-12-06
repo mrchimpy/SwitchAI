@@ -140,6 +140,8 @@
 
         <activity
             android:name=".assistant.ChatGPTAssistant"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/chatgpt"
@@ -550,6 +552,8 @@
 
         <activity
             android:name=".service.DigitalAssistantService"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden"
             android:excludeFromRecents="true"
             android:exported="true"
@@ -566,6 +570,8 @@
 
         <activity
             android:name=".service.AssistantService"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden"
             android:excludeFromRecents="true"
             android:exported="true"
