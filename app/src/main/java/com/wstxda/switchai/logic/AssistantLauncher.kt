@@ -2,6 +2,7 @@ package com.wstxda.switchai.logic
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.widget.Toast
 import androidx.core.net.toUri
 import com.wstxda.switchai.activity.AssistantActivity
@@ -42,11 +43,22 @@ fun Context.openAssistant(
     return handled
 }
 
-fun Context.openAssistant(intent: Intent): Boolean = runCatching {
-    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    startActivity(intent)
-    true
-}.getOrElse { false }
+fun Context.openAssistant(intent: Intent): Boolean {
+    val isChatGPT = (intent.component?.packageName ?: intent.`package`) == "com.openai.chatgpt"
+    return runCatching {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(intent)
+        if (isChatGPT) {
+            Log.i("SwitchAIKeyguard", "ChatGPT startActivity returned; action=${intent.action ?: "explicit"}")
+        }
+        true
+    }.getOrElse { error ->
+        if (isChatGPT) {
+            Log.w("SwitchAIKeyguard", "ChatGPT startActivity failed: ${error.javaClass.simpleName}")
+        }
+        false
+    }
+}
 
 fun Context.openAssistantShizuku(
     intent: Intent,
