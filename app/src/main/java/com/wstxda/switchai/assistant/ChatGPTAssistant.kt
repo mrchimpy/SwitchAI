@@ -11,6 +11,8 @@ import com.wstxda.switchai.utils.AssistantProperties
 import com.wstxda.switchai.utils.Constants
 
 class ChatGPTAssistant : AssistantActivity() {
+    override val launchAfterResumeWhenLocked = true
+
     private val preferences by lazy { PreferenceHelper(this) }
 
     companion object : AssistantProperties {
